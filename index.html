@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniconsult LLC | Global Waste Management &amp; Civil Engineering Consulting</title>
+<meta name="description" content="Uniconsult LLC is a New York-based engineering consultancy delivering global waste management, civil engineering, and environmental consulting for governments, municipalities, and international organizations.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+:root{
+  --navy: #0A1C2E;
+  --navy-2: #0F2942;
+  --steel-blue: #1B4965;
+  --steel-gray: #5C6B73;
+  --gray-100: #F4F6F7;
+  --gray-200: #E7EBED;
+  --green: #2E7D5B;
+  --green-light: #E4F1EB;
+  --white: #FFFFFF;
+  --ink: #10222F;
+  --grid-line: rgba(10,28,46,0.07);
+  --ff-display: 'Manrope', sans-serif;
+  --ff-body: 'Inter', sans-serif;
+  --ff-mono: 'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  font-family: var(--ff-body);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,.font-display{
+  font-family: var(--ff-display);
+  letter-spacing: -0.02em;
+}
+.font-mono{ font-family: var(--ff-mono); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+
+/* ===== Utility: contour / topographic line motif (signature element) ===== */
+.contour-divider{
+  width: 100%;
+  height: 46px;
+  display: block;
+  color: var(--grid-line);
+}
+.contour-divider.on-dark{ color: rgba(255,255,255,0.10); }
+
+.eyebrow{
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.eyebrow::before{
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--green);
+  display: inline-block;
+}
+
+.section-title{
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 700;
+  color: var(--navy);
+  max-width: 720px;
+}
+.section-lede{
+  color: var(--steel-gray);
+  max-width: 560px;
+  font-size: 1.02rem;
+}
+.section-pad{ padding: 6.5rem 0; }
+.bg-soft{ background: var(--gray-100); }
+
+/* ===== Navbar ===== */
+.navbar-uc{
+  padding: 1.1rem 0;
+  transition: all .35s ease;
+  background: transparent;
+  position: fixed; top:0; left:0; right:0; z-index: 1050;
+}
+.navbar-uc.scrolled{
+  background: rgba(10,28,46,0.94);
+  backdrop-filter: blur(10px);
+  padding: 0.7rem 0;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+}
+.navbar-uc .navbar-brand{
+  font-family: var(--ff-display);
+  font-weight: 800;
+  color: var(--white);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.navbar-uc .navbar-brand .brand-mark{
+  color: var(--green);
+}
+.navbar-uc .nav-link{
+  color: rgba(255,255,255,0.82);
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin: 0 0.6rem;
+  position: relative;
+  padding: 0.4rem 0.1rem !important;
+}
+.navbar-uc .nav-link::after{
+  content:"";
+  position:absolute; left:0; bottom:0;
+  width:0; height:2px; background: var(--green);
+  transition: width .25s ease;
+}
+.navbar-uc .nav-link:hover::after,
+.navbar-uc .nav-link.active::after{ width:100%; }
+.navbar-uc .nav-link:hover, .navbar-uc .nav-link.active{ color:#fff; }
+.btn-uc-primary{
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 2px;
+  transition: all .25s ease;
+}
+.btn-uc-primary:hover{ background:#25664a; border-color:#25664a; color:#fff; transform: translateY(-1px); }
+.btn-uc-outline{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.63rem 1.4rem;
+  border-radius: 2px;
+  transition: all .25s ease;
+}
+.btn-uc-outline:hover{ border-color:#fff; background: rgba(255,255,255,0.08); color:#fff; }
+.btn-uc-dark{
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  color:#fff;
+  font-weight:600;
+  font-size:0.88rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 2px;
+  transition: all .25s ease;
+}
+.btn-uc-dark:hover{ background:var(--steel-blue); border-color:var(--steel-blue); color:#fff; }
+
+/* ===== Hero ===== */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  background: linear-gradient(180deg, rgba(6,17,29,0.88) 0%, rgba(10,28,46,0.82) 45%, rgba(10,28,46,0.96) 100%),
+              url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-contours{
+  position:absolute; inset:0;
+  opacity: 0.35;
+  pointer-events:none;
+  mix-blend-mode: screen;
+}
+.hero .eyebrow{ color:#8fd8b8; }
+.hero h1{
+  color:#fff;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  max-width: 880px;
+}
+.hero p.lede{
+  color: rgba(255,255,255,0.78);
+  max-width: 620px;
+  font-size: 1.08rem;
+  margin-top: 1.4rem;
+}
+.hero-coords{
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  margin-top: 3.2rem;
+}
+.hero-scroll{
+  position:absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.6);
+  font-size: 0.7rem;
+  font-family: var(--ff-mono);
+  letter-spacing: 0.14em;
+  text-align:center;
+}
+.hero-scroll .line{
+  width:1px; height: 34px; background: rgba(255,255,255,0.35);
+  margin: 8px auto 0; animation: scrollpulse 2s ease-in-out infinite;
+}
+@keyframes scrollpulse{ 0%,100%{opacity:.2;} 50%{opacity:1;} }
+
+/* ===== Reveal on scroll ===== */
+.reveal{ opacity:0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible{ opacity:1; transform: translateY(0); }
+
+/* ===== About / Timeline ===== */
+.timeline{ position:relative; padding-left: 2.2rem; }
+.timeline::before{
+  content:"";
+  position:absolute; left: 6px; top:6px; bottom:6px; width:1px;
+  background: repeating-linear-gradient(to bottom, var(--green) 0, var(--green) 4px, transparent 4px, transparent 10px);
+}
+.timeline-item{ position:relative; padding-bottom: 2.1rem; }
+.timeline-item:last-child{ padding-bottom:0; }
+.timeline-item::before{
+  content:"";
+  position:absolute; left:-2.2rem; top:2px;
+  width:13px; height:13px; border-radius:50%;
+  background: var(--white); border: 2px solid var(--green);
+}
+.timeline-year{
+  font-family: var(--ff-mono); color: var(--green); font-size: 0.85rem; font-weight:600;
+  margin-bottom:0.15rem; letter-spacing: 0.03em;
+}
+.timeline-item h5{ color: var(--navy); font-weight:700; margin-bottom:0.25rem; }
+.timeline-item p{ color: var(--steel-gray); font-size:0.94rem; margin:0; }
+
+/* ===== Service Cards ===== */
+.svc-card{
+  background:#fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  padding: 2.1rem 1.8rem;
+  height:100%;
+  transition: all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.svc-card::before{
+  content:"";
+  position:absolute; top:0; left:0; width:100%; height:3px;
+  background: var(--green);
+  transform: scaleX(0); transform-origin:left;
+  transition: transform .35s ease;
+}
+.svc-card:hover{ box-shadow: 0 20px 44px rgba(10,28,46,0.10); transform: translateY(-5px); border-color: transparent; }
+.svc-card:hover::before{ transform: scaleX(1); }
+.svc-icon{
+  width: 52px; height:52px; border-radius: 8px;
+  background: var(--green-light); color: var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.4rem; margin-bottom: 1.3rem;
+}
+.svc-card h5{ color: var(--navy); font-weight:700; font-size:1.08rem; }
+.svc-card p{ color: var(--steel-gray); font-size:0.92rem; }
+.svc-link{
+  color: var(--navy); font-weight:600; font-size:0.86rem; text-decoration:none;
+  display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.6rem;
+}
+.svc-link i{ transition: transform .25s ease; }
+.svc-link:hover{ color: var(--green); }
+.svc-link:hover i{ transform: translateX(4px); }
+
+/* ===== Stats ===== */
+.stats-band{
+  background: var(--navy);
+  position:relative;
+  overflow:hidden;
+}
+.stats-band .stat-num{
+  font-family: var(--ff-mono);
+  font-weight:600;
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  color:#fff;
+}
+.stats-band .stat-label{
+  color: rgba(255,255,255,0.6);
+  font-size:0.82rem;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+
+/* ===== Industries ===== */
+.industry-chip{
+  border:1px solid var(--gray-200);
+  border-radius: 6px;
+  padding: 1.5rem 1rem;
+  text-align:center;
+  background:#fff;
+  transition: all .25s ease;
+  height:100%;
+}
+.industry-chip:hover{ border-color: var(--green); background: var(--green-light); }
+.industry-chip i{ font-size:1.6rem; color: var(--steel-blue); margin-bottom:0.7rem; display:block; }
+.industry-chip span{ font-size:0.86rem; font-weight:600; color: var(--navy); }
+
+/* ===== Projects ===== */
+.project-card{
+  border-radius: 6px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--gray-200);
+  height:100%;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.project-card:hover{ box-shadow: 0 22px 46px rgba(10,28,46,0.12); transform: translateY(-4px); }
+.project-img-wrap{ position:relative; height:230px; overflow:hidden; }
+.project-img-wrap img{ width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+.project-card:hover .project-img-wrap img{ transform: scale(1.06); }
+.project-country{
+  position:absolute; top:14px; left:14px;
+  background: rgba(10,28,46,0.85); color:#fff;
+  font-family: var(--ff-mono); font-size:0.72rem; letter-spacing:0.06em;
+  padding: 0.3rem 0.7rem; border-radius:2px;
+}
+.project-body{ padding: 1.5rem; }
+.project-body h5{ color: var(--navy); font-weight:700; }
+.project-tags{ display:flex; flex-wrap:wrap; gap:0.4rem; margin: 0.6rem 0 0.8rem; }
+.project-tags span{
+  font-size:0.72rem; background: var(--gray-100); color: var(--steel-gray);
+  padding: 0.22rem 0.6rem; border-radius: 20px; border:1px solid var(--gray-200);
+}
+.project-body p.desc{ color: var(--steel-gray); font-size:0.9rem; }
+
+/* ===== Leadership ===== */
+.team-card{
+  background:#fff; border:1px solid var(--gray-200); border-radius:6px;
+  overflow:hidden; height:100%; transition: box-shadow .3s ease, transform .3s ease;
+}
+.team-card:hover{ box-shadow: 0 18px 40px rgba(10,28,46,0.10); transform: translateY(-4px); }
+.team-photo{ height: 240px; overflow:hidden; position:relative; background: var(--gray-100);}
+.team-photo img{ width:100%; height:100%; object-fit:cover; filter: grayscale(15%); }
+.team-body{ padding:1.4rem 1.4rem 1.6rem; }
+.team-body h5{ color:var(--navy); font-weight:700; margin-bottom:0.1rem; }
+.team-title{ color:var(--green); font-size:0.82rem; font-weight:600; margin-bottom:0.7rem; letter-spacing:0.02em; }
+.team-body p.bio{ color: var(--steel-gray); font-size:0.87rem; }
+.team-expertise{ display:flex; flex-wrap:wrap; gap:0.35rem; margin:0.7rem 0; }
+.team-expertise span{ font-size:0.68rem; background:var(--gray-100); color:var(--steel-gray); padding:0.18rem 0.55rem; border-radius:3px; }
+.team-social a{
+  width:32px; height:32px; border-radius:50%; border:1px solid var(--gray-200);
+  display:inline-flex; align-items:center; justify-content:center;
+  color: var(--navy); margin-right:0.4rem; transition: all .2s ease;
+}
+.team-social a:hover{ background: var(--green); border-color: var(--green); color:#fff; }
+
+/* ===== Values ===== */
+.value-card{
+  text-align:center; padding: 2rem 1.2rem;
+}
+.value-icon{
+  width:64px; height:64px; border-radius:50%; margin: 0 auto 1.1rem;
+  background: var(--navy); color: #8fd8b8;
+  display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+}
+.value-card h6{ color: var(--navy); font-weight:700; margin-bottom:0.4rem; }
+.value-card p{ color: var(--steel-gray); font-size:0.86rem; margin:0; }
+
+/* ===== Testimonials ===== */
+.testi-card{
+  background:#fff; border:1px solid var(--gray-200); border-radius:6px;
+  padding: 2.2rem; height:100%;
+}
+.testi-quote-mark{ font-family: var(--ff-display); font-size:3rem; color: var(--green-light); line-height:1; margin-bottom:0.4rem; }
+.testi-card p.quote{ color: var(--ink); font-size:0.98rem; }
+.testi-person{ display:flex; align-items:center; gap:0.8rem; margin-top:1.3rem; }
+.testi-person img{ width:44px; height:44px; border-radius:50%; object-fit:cover; }
+.testi-person strong{ display:block; color:var(--navy); font-size:0.88rem; }
+.testi-person span{ color: var(--steel-gray); font-size:0.78rem; }
+
+/* ===== News ===== */
+.news-card{ border-radius:6px; overflow:hidden; border:1px solid var(--gray-200); height:100%; background:#fff; transition: box-shadow .3s ease, transform .3s ease;}
+.news-card:hover{ box-shadow: 0 18px 40px rgba(10,28,46,0.1); transform: translateY(-4px);}
+.news-img{ height:190px; overflow:hidden; }
+.news-img img{ width:100%; height:100%; object-fit:cover; }
+.news-tag{ color: var(--green); font-family: var(--ff-mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; }
+.news-card h6{ color:var(--navy); font-weight:700; margin: 0.5rem 0; }
+.news-card p{ color: var(--steel-gray); font-size:0.86rem; }
+.news-date{ color: var(--steel-gray); font-size:0.76rem; font-family: var(--ff-mono); }
+
+/* ===== Contact ===== */
+.contact-info-item{ display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.8rem; }
+.contact-info-item i{
+  width:44px; height:44px; min-width:44px; border-radius:8px;
+  background: var(--green-light); color: var(--green);
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+}
+.contact-info-item h6{ color:var(--navy); font-weight:700; margin-bottom:0.2rem; font-size:0.92rem;}
+.contact-info-item p{ color:var(--steel-gray); font-size:0.88rem; margin:0; }
+.map-placeholder{
+  height: 260px; border-radius:6px; overflow:hidden; position:relative;
+  background: var(--navy);
+}
+.map-placeholder svg{ width:100%; height:100%; opacity:0.5; }
+.map-pin{
+  position:absolute; top:50%; left:50%; transform: translate(-50%,-100%);
+  color: var(--green); font-size:1.8rem;
+}
+.form-control-uc{
+  background:#fff; border:1px solid var(--gray-200); border-radius:4px;
+  padding: 0.75rem 1rem; font-size:0.92rem;
+}
+.form-control-uc:focus{ border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,91,0.14); }
+.form-label-uc{ font-size:0.82rem; font-weight:600; color: var(--navy); margin-bottom:0.35rem; }
+
+/* ===== Footer ===== */
+.footer-uc{ background: #071522; color: rgba(255,255,255,0.65); padding: 4.5rem 0 0; }
+.footer-uc h6{ color:#fff; font-weight:700; font-size:0.92rem; margin-bottom:1.1rem; }
+.footer-uc a{ color: rgba(255,255,255,0.6); text-decoration:none; font-size:0.88rem; }
+.footer-uc a:hover{ color: #8fd8b8; }
+.footer-uc .footer-brand{ font-family: var(--ff-display); font-weight:800; color:#fff; font-size:1.3rem; }
+.footer-social a{
+  width:36px;height:36px;border-radius:50%; border:1px solid rgba(255,255,255,0.2);
+  display:inline-flex; align-items:center; justify-content:center; margin-right:0.5rem;
+}
+.footer-social a:hover{ background: var(--green); border-color:var(--green); }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,0.1); margin-top:3rem; padding: 1.4rem 0; font-size:0.8rem; }
+.newsletter-input{
+  background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16);
+  color:#fff; border-radius:3px 0 0 3px; padding:0.6rem 0.9rem; font-size:0.86rem;
+}
+.newsletter-input::placeholder{ color: rgba(255,255,255,0.4); }
+
+/* ===== Counters visibility helper ===== */
+[data-counter]{ display:inline-block; }
+
+/* Sticky mobile CTA */
+.mobile-cta{
+  position: fixed; bottom:0; left:0; right:0; z-index:1040;
+  background: var(--navy); padding: 0.8rem 1rem;
+  display:none; box-shadow: 0 -6px 20px rgba(0,0,0,0.2);
+}
+@media (max-width: 767.98px){ .mobile-cta.show-mobile{ display:flex; gap:0.6rem; } }
+
+/* Back to top */
+.back-to-top{
+  position: fixed; right: 22px; bottom: 90px; z-index:1030;
+  width:44px; height:44px; border-radius:50%; background: var(--navy); color:#fff;
+  display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none;
+  transition: opacity .3s ease, transform .3s ease; border:none;
+}
+.back-to-top.show{ opacity:1; pointer-events:auto; }
+.back-to-top:hover{ background: var(--green); transform: translateY(-3px); }
+
+::selection{ background: var(--green); color:#fff; }
+.divider-line{ height:1px; background: var(--gray-200); border:none; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-uc navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><span class="brand-mark">UNI</span>CONSULT</a>
+    <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#leadership">Leadership</a></li>
+        <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a href="#contact" class="btn btn-uc-primary">Request Consultation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <svg class="hero-contours" viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-50 650 C 150 600, 300 700, 500 640 S 900 560, 1250 630" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 700 C 180 660, 320 740, 520 690 S 920 610, 1250 680" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 600 C 160 540, 340 630, 540 560 S 900 480, 1250 550" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 60 C 200 20, 350 110, 560 55 S 950 -10, 1250 60" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 120 C 220 80, 380 160, 580 110 S 960 50, 1250 115" stroke="white" stroke-width="1" fill="none"/>
+    <circle cx="230" cy="120" r="2.5" fill="#8fd8b8"/>
+    <circle cx="880" cy="600" r="2.5" fill="#8fd8b8"/>
+  </svg>
+  <div class="container position-relative" style="z-index:2; padding-top: 90px;">
+    <div class="eyebrow">EST. 2000 &nbsp;·&nbsp; NEW YORK, NY</div>
+    <h1 class="reveal">Engineering Sustainable Infrastructure and Global Waste Management Solutions</h1>
+    <p class="lede reveal">Delivering practical engineering solutions for governments, municipalities, industries, and private organizations through civil engineering, environmental consulting, and global waste management expertise.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4 reveal">
+      <a href="#contact" class="btn btn-uc-primary btn-lg">Request Consultation</a>
+      <a href="#services" class="btn btn-uc-outline btn-lg">Our Services</a>
+    </div>
+    <div class="hero-coords reveal">40.7128° N, 74.0060° W &nbsp;/&nbsp; PROJECTS ACTIVE IN 20+ COUNTRIES</div>
+  </div>
+  <div class="hero-scroll">SCROLL<div class="line"></div></div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="section-pad" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal">
+        <div class="eyebrow">About Uniconsult</div>
+        <h2 class="section-title">Independent engineering counsel, trusted across five continents</h2>
+        <p class="section-lede mt-3">Uniconsult LLC is a New York-based engineering consultancy built around a specific discipline: global waste management. Alongside this core practice, our civil and environmental engineering teams support the planning, design, and compliance work that keeps cities, industries, and public agencies moving forward.</p>
+        <p class="section-lede">We work directly with ministries, municipal utilities, developers, and multilateral institutions — translating complex site conditions and regulatory environments into engineering plans that can actually be built and financed.</p>
+        <div class="d-flex gap-4 mt-4">
+          <div>
+            <div class="font-mono fw-semibold" style="color:var(--navy); font-size:1.4rem;">25+</div>
+            <div class="section-lede" style="font-size:0.82rem;">Years in practice</div>
+          </div>
+          <div>
+            <div class="font-mono fw-semibold" style="color:var(--navy); font-size:1.4rem;">20+</div>
+            <div class="section-lede" style="font-size:0.82rem;">Countries served</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="timeline mt-lg-5">
+          <div class="timeline-item">
+            <div class="timeline-year">2000</div>
+            <h5>Firm founded in New York</h5>
+            <p>Uniconsult opens its doors as a civil engineering practice serving municipal clients across the tri-state area.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2006</div>
+            <h5>First international waste management mandate</h5>
+            <p>Engaged by a national government to design a regional sanitary landfill and transfer-station network.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2012</div>
+            <h5>Environmental Engineering division launches</h5>
+            <p>A dedicated compliance and remediation practice is established to support industrial and public-sector clients.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2017</div>
+            <h5>100th project milestone</h5>
+            <p>Portfolio surpasses 100 completed engagements spanning infrastructure planning, feasibility studies, and waste systems.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2021</div>
+            <h5>Global Waste Management practice formalized</h5>
+            <p>Waste management is elevated to a standalone global practice, with active mandates on four continents.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Today</div>
+            <h5>A trusted advisor to public and private clients</h5>
+            <p>Uniconsult continues to advise governments and organizations on infrastructure that is built to last.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="contour-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 30 C 200 10, 400 42, 600 22 S 1000 5, 1200 28" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+
+<!-- ============ SERVICES ============ -->
+<section class="section-pad bg-soft" id="services">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-5 reveal">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2 class="section-title">Engineering services built for public accountability</h2>
+      </div>
+      <p class="section-lede mt-3 mt-lg-0">Nine practice areas, one integrated engineering team — from first feasibility study through construction advisory.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Card template x9 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-recycle"></i></div>
+          <h5>Global Waste Management Consulting</h5>
+          <p>Solid waste strategy, landfill engineering, and circular-economy systems design for national and municipal clients.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-building"></i></div>
+          <h5>Civil Engineering Consulting</h5>
+          <p>Site development, structural coordination, and public works engineering for infrastructure that stands the test of time.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-tree"></i></div>
+          <h5>Environmental Engineering</h5>
+          <p>Impact assessments, remediation design, and regulatory strategy that keep projects environmentally and legally sound.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-diagram-3"></i></div>
+          <h5>Solid Waste Planning</h5>
+          <p>Master planning for collection, transfer, treatment, and disposal systems sized to a city's real growth trajectory.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-signpost-split"></i></div>
+          <h5>Infrastructure Planning</h5>
+          <p>Long-range capital planning for roads, water, and utility networks aligned to municipal budgets and timelines.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-clipboard-data"></i></div>
+          <h5>Feasibility Studies</h5>
+          <p>Technical, financial, and site-suitability analysis that gives decision-makers a clear go / no-go recommendation.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-hammer"></i></div>
+          <h5>Construction Advisory</h5>
+          <p>Owner's-engineer oversight, constructability review, and quality assurance through to project closeout.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-shield-check"></i></div>
+          <h5>Environmental Compliance</h5>
+          <p>Permitting strategy and regulatory liaison work that keeps projects moving through approvals without surprises.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-kanban"></i></div>
+          <h5>Project Management</h5>
+          <p>End-to-end program controls, budget tracking, and stakeholder coordination across the full project lifecycle.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE / STATS ============ -->
+<section class="stats-band py-5">
+  <div class="container py-4">
+    <div class="row text-center g-4">
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-num" data-counter data-target="25" data-suffix="+">0</div>
+        <div class="stat-label">Years Engineering Experience</div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-num" data-counter data-target="100" data-suffix="+">0</div>
+        <div class="stat-label">Projects Supported</div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-num" data-counter data-target="20" data-suffix="+">0</div>
+        <div class="stat-label">Countries of Consulting Experience</div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-num" data-counter data-target="60" data-suffix="+">0</div>
+        <div class="stat-label">Government &amp; Private Sector Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section class="section-pad" id="industries">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="eyebrow">Who We Serve</div>
+      <h2 class="section-title">Industries served</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-bank"></i><span>Government</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-buildings"></i><span>Municipalities</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-house-gear"></i><span>Private Developers</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-gear-wide-connected"></i><span>Industrial Facilities</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-globe-americas"></i><span>Environmental Agencies</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-flag"></i><span>International Organizations</span></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="industry-chip"><i class="bi bi-briefcase"></i><span>Commercial Clients</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section-pad bg-soft" id="projects">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-5 reveal">
+      <div>
+        <div class="eyebrow">Portfolio</div>
+        <h2 class="section-title">Featured projects</h2>
+      </div>
+      <p class="section-lede mt-3 mt-lg-0">A selection of engagements across waste management, civil, and environmental engineering.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">PHILIPPINES</span>
+            <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=900&auto=format&fit=crop" alt="Regional sanitary landfill project">
+          </div>
+          <div class="project-body">
+            <h5>Metro Regional Sanitary Landfill</h5>
+            <div class="project-tags"><span>Waste Management</span><span>Site Engineering</span></div>
+            <p class="desc">Engineering design and environmental permitting for a regional sanitary landfill serving 1.2 million residents.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">KENYA</span>
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=900&auto=format&fit=crop" alt="Municipal water infrastructure project">
+          </div>
+          <div class="project-body">
+            <h5>Municipal Water Infrastructure Upgrade</h5>
+            <div class="project-tags"><span>Civil Engineering</span><span>Infrastructure Planning</span></div>
+            <p class="desc">Feasibility study and infrastructure plan for expanding potable water access to underserved districts.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">VIETNAM</span>
+            <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?q=80&w=900&auto=format&fit=crop" alt="Waste to energy feasibility study">
+          </div>
+          <div class="project-body">
+            <h5>Waste-to-Energy Feasibility Study</h5>
+            <div class="project-tags"><span>Waste Management</span><span>Feasibility Study</span></div>
+            <p class="desc">Technical and financial feasibility assessment for a proposed municipal waste-to-energy facility.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">UNITED ARAB EMIRATES</span>
+            <img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?q=80&w=900&auto=format&fit=crop" alt="Industrial environmental compliance project">
+          </div>
+          <div class="project-body">
+            <h5>Industrial Zone Environmental Compliance</h5>
+            <div class="project-tags"><span>Environmental Engineering</span><span>Compliance</span></div>
+            <p class="desc">Environmental compliance audit and remediation plan for a multi-tenant industrial development zone.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">GHANA</span>
+            <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=900&auto=format&fit=crop" alt="Solid waste master plan project">
+          </div>
+          <div class="project-body">
+            <h5>National Solid Waste Master Plan</h5>
+            <div class="project-tags"><span>Solid Waste Planning</span><span>Policy Advisory</span></div>
+            <p class="desc">A 15-year national master plan for collection, transfer, and disposal infrastructure investment.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <span class="project-country">UNITED STATES</span>
+            <img src="https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?q=80&w=900&auto=format&fit=crop" alt="Coastal resilience infrastructure project">
+          </div>
+          <div class="project-body">
+            <h5>Coastal Resilience Infrastructure Program</h5>
+            <div class="project-tags"><span>Civil Engineering</span><span>Construction Advisory</span></div>
+            <p class="desc">Owner's-engineer services for a municipal coastal flood-resilience infrastructure program.</p>
+            <a href="#contact" class="svc-link">View Project <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section class="section-pad" id="leadership">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="eyebrow">Our People</div>
+      <h2 class="section-title">Leadership &amp; team</h2>
+      <p class="section-lede mt-2">Licensed engineers and consultants with decades of combined field and policy experience.</p>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 1"></div>
+          <div class="team-body">
+            <h5>Person 1, P.E.</h5>
+            <div class="team-title">President &amp; Principal Engineer</div>
+            <p class="bio">Person 1 founded Uniconsult in 2000 and has led engagements with national governments across four continents. He holds a Master's in Civil Engineering from Cornell University.</p>
+            <div class="team-expertise"><span>Waste Management</span><span>Public Policy</span><span>Program Leadership</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 2"></div>
+          <div class="team-body">
+            <h5>Person 2, P.E.</h5>
+            <div class="team-title">Senior Civil Engineer</div>
+            <p class="bio">Person 2 oversees structural coordination and site development for Uniconsult's civil engineering practice, with a focus on municipal public works projects.</p>
+            <div class="team-expertise"><span>Site Development</span><span>Structural Coordination</span><span>Public Works</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 3"></div>
+          <div class="team-body">
+            <h5>Person 3, Ph.D.</h5>
+            <div class="team-title">Environmental Engineer</div>
+            <p class="bio">Person 3 leads environmental impact assessments and remediation design, with prior experience advising national environmental protection agencies.</p>
+            <div class="team-expertise"><span>Impact Assessment</span><span>Remediation</span><span>Regulatory Strategy</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 4"></div>
+          <div class="team-body">
+            <h5>Person 4, PMP</h5>
+            <div class="team-title">Project Manager</div>
+            <p class="bio">Person 4 manages program controls and stakeholder coordination for multi-year infrastructure engagements across Uniconsult's international portfolio.</p>
+            <div class="team-expertise"><span>Program Controls</span><span>Stakeholder Coordination</span><span>Scheduling</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 5"></div>
+          <div class="team-body">
+            <h5>Person 5, P.E.</h5>
+            <div class="team-title">Engineering Consultant</div>
+            <p class="bio">Person 5 advises on infrastructure planning and feasibility studies, bringing field experience from solid waste and transport projects in West Africa.</p>
+            <div class="team-expertise"><span>Feasibility Studies</span><span>Infrastructure Planning</span><span>Field Engineering</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 6"></div>
+          <div class="team-body">
+            <h5>Person 6, GISP</h5>
+            <div class="team-title">GIS &amp; Environmental Specialist</div>
+            <p class="bio">Person 6 builds the spatial and environmental datasets behind Uniconsult's site assessments, landfill siting studies, and master plans.</p>
+            <div class="team-expertise"><span>GIS Analysis</span><span>Site Assessment</span><span>Environmental Data</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mx-auto reveal">
+        <div class="team-card">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1573497019236-17f8177b81e8?q=80&w=500&auto=format&fit=crop" alt="Portrait of Person 7"></div>
+          <div class="team-body">
+            <h5>Person 7</h5>
+            <div class="team-title">Business Development Manager</div>
+            <p class="bio">Person 7 leads client relationships and new-market development, connecting Uniconsult's engineering capability with public and private sector needs.</p>
+            <div class="team-expertise"><span>Client Relations</span><span>Market Development</span><span>Proposals</span></div>
+            <div class="team-social"><a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-envelope"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="section-pad bg-soft">
+  <div class="container">
+    <div class="mb-4 reveal">
+      <div class="eyebrow">What Drives Us</div>
+      <h2 class="section-title">Company values</h2>
+    </div>
+    <div class="row g-2">
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-shield-check"></i></div><h6>Safety</h6><p>Field and design safety in everything we deliver.</p></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-award"></i></div><h6>Integrity</h6><p>Independent, transparent engineering advice.</p></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-lightbulb"></i></div><h6>Innovation</h6><p>Practical solutions grounded in current practice.</p></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-flower1"></i></div><h6>Sustainability</h6><p>Designing for long-term environmental impact.</p></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-rulers"></i></div><h6>Engineering Excellence</h6><p>Technical rigor at every project stage.</p></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal">
+        <div class="value-card"><div class="value-icon"><i class="bi bi-people"></i></div><h6>Collaboration</h6><p>Working alongside clients, not just for them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="eyebrow">Client Feedback</div>
+      <h2 class="section-title">What our clients say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <p class="quote">Uniconsult's landfill design work was thorough, realistic about our budget constraints, and delivered on schedule. Their team understood our regulatory environment from day one.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=200&auto=format&fit=crop" alt="Client portrait">
+            <div><strong>Municipal Public Works Director</strong><span>City Government Client</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <p class="quote">The feasibility study Uniconsult prepared gave our board exactly what we needed to secure financing. Clear, credible, and defensible numbers.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop" alt="Client portrait">
+            <div><strong>Infrastructure Program Lead</strong><span>Private Development Group</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testi-card">
+          <div class="testi-quote-mark">"</div>
+          <p class="quote">We've worked with several international engineering firms — Uniconsult stood out for actually visiting the site and adjusting the plan to local conditions.</p>
+          <div class="testi-person">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Client portrait">
+            <div><strong>Environmental Agency Officer</strong><span>National Environmental Agency</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="section-pad bg-soft" id="news">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="eyebrow">Insights</div>
+      <h2 class="section-title">News &amp; insights</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="news-card">
+          <div class="news-img"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=700&auto=format&fit=crop" alt="Waste management article"></div>
+          <div class="p-4">
+            <div class="news-tag">Waste Management</div>
+            <h6>Rethinking Landfill Siting in Growing Coastal Cities</h6>
+            <p>How rising water tables are reshaping the site-selection criteria for regional waste infrastructure.</p>
+            <span class="news-date">JUN 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="news-card">
+          <div class="news-img"><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=700&auto=format&fit=crop" alt="Environmental engineering article"></div>
+          <div class="p-4">
+            <div class="news-tag">Environmental Engineering</div>
+            <h6>What New Emissions Standards Mean for Industrial Clients</h6>
+            <p>A practical breakdown of upcoming compliance deadlines and what facility operators should do now.</p>
+            <span class="news-date">MAY 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="news-card">
+          <div class="news-img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=700&auto=format&fit=crop" alt="Civil engineering article"></div>
+          <div class="p-4">
+            <div class="news-tag">Civil Engineering</div>
+            <h6>Financing Municipal Infrastructure in a Higher-Rate Environment</h6>
+            <p>How municipalities are sequencing capital projects as borrowing costs reshape long-range plans.</p>
+            <span class="news-date">APR 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section-pad" id="contact">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="section-title">Request a consultation</h2>
+      <p class="section-lede mt-2">Tell us about your project and a member of our engineering team will follow up within two business days.</p>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5 reveal">
+        <div class="contact-info-item">
+          <i class="bi bi-geo-alt"></i>
+          <div><h6>Office Address</h6><p>405 Lexington Avenue, Suite 2600<br>New York, NY 10174, United States</p></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="bi bi-envelope"></i>
+          <div><h6>Email</h6><p>info@uniconsult-llc.com</p></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="bi bi-telephone"></i>
+          <div><h6>Phone</h6><p>+1 (212) 555-0148</p></div>
+        </div>
+        <div class="map-placeholder mt-4">
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="260" fill="#0F2942"/>
+            <path d="M0 200 C 80 170, 160 220, 240 190 S 360 150, 400 180" stroke="#1B4965" stroke-width="1" fill="none"/>
+            <path d="M0 150 C 90 120, 170 170, 250 140 S 370 100, 400 130" stroke="#1B4965" stroke-width="1" fill="none"/>
+            <path d="M0 100 C 100 70, 180 120, 260 90 S 380 50, 400 80" stroke="#1B4965" stroke-width="1" fill="none"/>
+            <path d="M0 50 C 100 20, 200 70, 300 40 S 380 10, 400 30" stroke="#1B4965" stroke-width="1" fill="none"/>
+          </svg>
+          <i class="bi bi-geo-alt-fill map-pin"></i>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-uc">Full Name</label>
+              <input type="text" class="form-control form-control-uc" placeholder="Jane Rodriguez">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-uc">Organization</label>
+              <input type="text" class="form-control form-control-uc" placeholder="Ministry / Company Name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-uc">Email</label>
+              <input type="email" class="form-control form-control-uc" placeholder="jane@organization.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-uc">Phone</label>
+              <input type="tel" class="form-control form-control-uc" placeholder="+1 (___) ___-____">
+            </div>
+            <div class="col-12">
+              <label class="form-label-uc">Service of Interest</label>
+              <select class="form-select form-control-uc">
+                <option>Global Waste Management Consulting</option>
+                <option>Civil Engineering Consulting</option>
+                <option>Environmental Engineering</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label-uc">Project Details</label>
+              <textarea class="form-control form-control-uc" rows="4" placeholder="Tell us about your project, location, and timeline..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn btn-uc-dark btn-lg px-4" onclick="alert('Thank you — this is a prototype form. Submissions are not yet connected to a backend.')">Submit Inquiry</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-uc">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3"><span style="color:#2E7D5B;">UNI</span>CONSULT</div>
+        <p style="font-size:0.88rem; max-width:320px;">A New York-based engineering consultancy specializing in global waste management, civil, and environmental engineering for public and private clients worldwide.</p>
+        <div class="footer-social mt-4">
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Quick Links</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Services</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="#services">Global Waste Management</a></li>
+          <li><a href="#services">Civil Engineering</a></li>
+          <li><a href="#services">Environmental Engineering</a></li>
+          <li><a href="#services">Project Management</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Stay Informed</h6>
+        <p style="font-size:0.86rem;">Occasional updates on engineering insights and project news.</p>
+        <div class="d-flex">
+          <input type="email" class="form-control newsletter-input" placeholder="Your email">
+          <button class="btn btn-uc-primary" style="border-radius:0 3px 3px 0;">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 Uniconsult LLC. All rights reserved.</span>
+      <div class="d-flex gap-4">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="mobile-cta" id="mobileCta">
+  <a href="#contact" class="btn btn-uc-primary flex-fill">Request Consultation</a>
+  <a href="tel:+12125550148" class="btn btn-uc-outline" style="border-color:rgba(255,255,255,0.3);"><i class="bi bi-telephone-fill"></i></a>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Navbar scroll state
+const nav = document.getElementById('mainNav');
+const backToTop = document.getElementById('backToTop');
+const mobileCta = document.getElementById('mobileCta');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 60);
+  backToTop.classList.toggle('show', y > 500);
+  if (window.innerWidth < 768) {
+    mobileCta.classList.toggle('show-mobile', y > 500);
+  }
+});
+backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 60 + 'ms';
+  io.observe(el);
+});
+
+// Animated counters
+const counters = document.querySelectorAll('[data-counter]');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      const suffix = el.getAttribute('data-suffix') || '';
+      let current = 0;
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        current = Math.floor(eased * target);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterIO.observe(c));
+
+// Scrollspy active nav link
+const sections = document.querySelectorAll('section[id], header[id]');
+const navLinks = document.querySelectorAll('.navbar-uc .nav-link');
+const spyIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => spyIO.observe(s));
+
+// Collapse mobile menu on link click
+document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const collapse = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+    if (collapse) collapse.hide();
+  });
+});
+</script>
+</body>
+</html>
